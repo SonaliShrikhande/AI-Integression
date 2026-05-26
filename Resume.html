@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Resume</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            margin: 20px;
+        }
+
+        .resume {
+            background: white;
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            color: #444;
+            border-bottom: 2px solid gray;
+        }
+
+        /* CHATBOT BUTTON */
+        .chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* CHAT BOX */
+        .chat-box {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        #chatMessages {
+            height: 200px;
+            overflow-y: auto;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        #userInput {
+            width: 70%;
+            padding: 5px;
+        }
+
+        button.send {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        /* typing text */
+        #typing {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="resume">
+
+    <!-- Photo -->
+    <center>
+        <img src="image/S.photo.jpeg" alt="My Photo">
+        <h1><span id="typing"></span></h1>
+        <p>Email: sonalishrikhande49@gmail.com</p>
+        <p>Phone: 9699346557</p>
+    </center>
+
+    <!-- Career Objective -->
+    <h2>Career Objective</h2>
+    <p>
+        To work in a challenging environment where I can improve my skills and gain knowledge
+        for personal and professional growth.
+    </p>
+
+    <!-- Education -->
+    <h2>Education</h2>
+    <ul>
+        <li>BTech - JD College Of Engineering and Management</li>
+        <li>12th - New English Junior College Mohpa</li>
+        <li>10th - New English High School Mohpa</li>
+    </ul>
+
+    <!-- Skills -->
+    <h2>Skills</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Python</li>
+        <li>Java</li>
+    </ul>
+
+    <!-- Certification -->
+    <h2>Certification</h2>
+    <ul>
+        <li>NPTEL - Enhancing Soft Skill and Personality</li>
+        <li>Hackathon</li>
+        <li>Eduskill (Virtual Internship)</li>
+    </ul>
+
+    <!-- Languages -->
+    <h2>Languages</h2>
+    <ul>
+        <li>English</li>
+        <li>Hindi</li>
+        <li>Marathi</li>
+    </ul>
+
+    <!-- Projects -->
+    <h2>Projects</h2>
+    <p>Resume Website using HTML and CSS</p>
+
+    <!-- Internship -->
+    <h2>Internship</h2>
+    <p>Web Development Internship</p>
+
+</div>
+
+<!-- AI CHATBOT -->
+<button class="chat-btn" onclick="toggleChat()">AI Assistant</button>
+
+<div class="chat-box" id="chatBox">
+    <h4>AI Assistant</h4>
+    <div id="chatMessages"></div>
+
+    <input type="text" id="userInput" placeholder="Ask me about skills, projects...">
+    <button class="send" onclick="sendMessage()">Send</button>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+/* Typing Effect */
+const text = "Sonali Arvind Shrikhande";
+let i = 0;
+
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 100);
+    }
+}
+typingEffect();
+
+/* Chatbot Toggle */
+function toggleChat() {
+    const chatBox = document.getElementById("chatBox");
+    chatBox.style.display = (chatBox.style.display === "block") ? "none" : "block";
+}
+
+/* Chatbot Logic */
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    let userText = input.toLowerCase();
+    let response = "";
+
+    if (userText.includes("skills")) {
+        response = "HTML, CSS, Python, Java, Bootstrap basics.";
+    }
+    else if (userText.includes("projects")) {
+        response = "Resume Website and Web Development projects.";
+    }
+    else if (userText.includes("education")) {
+        response = "Currently pursuing B.Tech in Engineering.";
+    }
+    else if (userText.includes("contact")) {
+        response = "Email: sonalishrikhande49@gmail.com";
+    }
+    else {
+        response = "I can help you with skills, projects, education and contact info.";
+    }
+
+    document.getElementById("chatMessages").innerHTML +=
+        "<p><b>You:</b> " + input + "</p>" +
+        "<p><b>AI:</b> " + response + "</p><hr>";
+
+    document.getElementById("userInput").value = "";
+}
+
+</script>
+
+</body>
+</html>
